@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Report for {{ client_name }}</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 40px;
+            color: #2c3e50;
+            line-height: 1.5;
+        }
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        .section {
+            margin-bottom: 25px;
+        }
+        .chart {
+            margin: 30px 0;
+            text-align: center;
+        }
+        .footer {
+            margin-top: 50px;
+            font-size: 0.85em;
+            color: #7f8c8d;
+            text-align: center;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #f4f6f8;
+        }
+    </style>
+</head>
+<body>
+    <h1>Client Report: {{ client_name }}</h1>
+
+    <div class="section">
+        <strong>Period:</strong> {{ month }}<br>
+        <strong>Total Revenue:</strong> ${{ "%.2f"|format(revenue) }}
+    </div>
+
+    {% if chart_data %}
+    <div class="section">
+        <h2>Revenue Trend</h2>
+        <div class="chart">
+            {{ revenue_chart_svg|safe }}
+        </div>
+    </div>
+    {% endif %}
+
+    {% if chart_data %}
+    <div class="section">
+        <h2>Monthly Breakdown</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Month</th>
+                    <th>Revenue (USD)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in range(chart_data.months|length) %}
+                <tr>
+                    <td>{{ chart_data.months[i] }}</td>
+                    <td>${{ "%.2f"|format(chart_data.revenue[i]) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% endif %}
+
+    <div class="footer">
+        Generated automatically • {{ now.strftime('%Y-%m-%d %H:%M UTC') }}<br>
+        PDF Report Generator v1.0
+    </div>
+</body>
+</html>
